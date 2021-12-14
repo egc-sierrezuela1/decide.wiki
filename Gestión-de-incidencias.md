@@ -13,14 +13,14 @@ Para el repositorio de egc-sierrezuela1/decide, se ha nombrado a Francisco Javie
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Bug: Indica que la tarea es de arreglo de errores. Al terminar la tarea, el sistema no tendrá los bugs que causaron la creación de la misma. <br>
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Documentation: Indica que la tarea es redactar documentación. Al terminar la tarea, habrá al menos un nuevo documento creado que recoja la metodología a seguir o el progreso del proyecto. <br>
 
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Origen: Indica de dónde proviene la tarea. Debido a que el equipo está coordinado con otros equipos distintos, habrá dos posibles procedencias de las tareas. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Internal: La tarea proviene del equipo de trabajo que está desarrollando el proyecto en este repositorio. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-External: La tarea surge de la necesidad de otro grupo de trabajo de que este equipo desarrolle código que complete una funcionalidad que ha sido desarrollada parcialmente en un repositorio externo. <br>
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Prioridad: Indica el nivel de urgencia que hay para completar la tarea. Una mayor urgencia indica que debe ser completada lo antes posible. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Urgent: Prioridad máxima. Cuanto antes se termine la tarea, mejor. Suele ser para tareas de las que dependen otras, sin las cuales no se puede avanzar. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Medium: No es de máxima prioridad, pero tampoco debería dejarse sin hacer durante mucho tiempo, ya que podría potencialmente convertirse en un problema si se dejase de lado. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Low: Mínima prioridad. Si no se hiciese esta tarea, no tendría mucho impacto en el desarrollo del proyecto. <br>
-	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Localización: Indica en qué parte del proyecto se va a trabajar para realizar la tarea. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Frontend: La tarea va a tener impactos visuales en el software, por lo que no hace falta tocar código interno en el proyecto. <br>
-		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Backend: La tarea va a tener impactos funcionales internos, por lo cual no será necesario tocar el frontend (a no ser que sea necesario añadir un botón o una tabla, o algo de índole parecida). <br>
+	-Origen: Indica de dónde proviene la tarea. Debido a que el equipo está coordinado con otros equipos distintos, habrá dos posibles procedencias de las tareas. <br>
+		-Internal: La tarea proviene del equipo de trabajo que está desarrollando el proyecto en este repositorio. <br>
+		-External: La tarea surge de la necesidad de otro grupo de trabajo de que este equipo desarrolle código que complete una funcionalidad que ha sido desarrollada parcialmente en un repositorio externo. <br>
+	-Prioridad: Indica el nivel de urgencia que hay para completar la tarea. Una mayor urgencia indica que debe ser completada lo antes posible. <br>
+		-Urgent: Prioridad máxima. Cuanto antes se termine la tarea, mejor. Suele ser para tareas de las que dependen otras, sin las cuales no se puede avanzar. <br>
+		-Medium: No es de máxima prioridad, pero tampoco debería dejarse sin hacer durante mucho tiempo, ya que podría potencialmente convertirse en un problema si se dejase de lado. <br>
+		-Low: Mínima prioridad. Si no se hiciese esta tarea, no tendría mucho impacto en el desarrollo del proyecto. <br>
+	-Localización: Indica en qué parte del proyecto se va a trabajar para realizar la tarea. <br>
+		-Frontend: La tarea va a tener impactos visuales en el software, por lo que no hace falta tocar código interno en el proyecto. <br>
+		-Backend: La tarea va a tener impactos funcionales internos, por lo cual no será necesario tocar el frontend (a no ser que sea necesario añadir un botón o una tabla, o algo de índole parecida). <br>
 Tras nombrar y categorizar la incidencia, se pasará a estimarla en Zenhub. Se usará un sistema de puntuación de 1 a 10 puntos de historia para estimar el esfuerzo que conllevaría terminarla. <br>
