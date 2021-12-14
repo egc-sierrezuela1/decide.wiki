@@ -1,6 +1,6 @@
-#Gestión de incidencias#
+#Gestión de incidencias
 
-##Creación de issues:## 
+##Creación de issues: 
 Para el repositorio de egc-sierrezuela1/decide, se ha nombrado a Francisco Javier Rodriguez como encargado de crear las incidencias. El proceso será el siguiente:
 -El equipo de trabajo se reunirá de forma telemática para acordar qué incidencias se crearán
 -Las incidencias serán creadas por Francisco inicialmente dentro de la columna “Propuestas de cambio”. El título de cada incidencia tendrá como límite 70 caracteres. La descripción entrará en más detalle sobre qué se hará y se escribirá en futuro simple impersonal.
