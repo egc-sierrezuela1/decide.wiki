@@ -19,8 +19,8 @@ Para el repositorio de egc-sierrezuela1/decide, se ha nombrado a Francisco Javie
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Urgent: Prioridad máxima. Cuanto antes se termine la tarea, mejor. Suele ser para tareas de las que dependen otras, sin las cuales no se puede avanzar. <br><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Medium: No es de máxima prioridad, pero tampoco debería dejarse sin hacer durante mucho tiempo, ya que podría potencialmente convertirse en un problema si se dejase de lado. <br><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Low: Mínima prioridad. Si no se hiciese esta tarea, no tendría mucho impacto en el desarrollo del proyecto. <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Localización: Indica en qué parte del proyecto se va a trabajar para realizar la tarea. <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp<br>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Frontend: La tarea va a tener impactos visuales en el software, por lo que no hace falta tocar código interno en el proyecto. <br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Localización: Indica en qué parte del proyecto se va a trabajar para realizar la tarea. <br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Frontend: La tarea va a tener impactos visuales en el software, por lo que no hace falta tocar código interno en el proyecto. <br><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-Backend: La tarea va a tener impactos funcionales internos, por lo cual no será necesario tocar el frontend (a no ser que sea necesario añadir un botón o una tabla, o algo de índole parecida). <br><br>
 Tras nombrar y categorizar la incidencia, se pasará a estimarla en Zenhub. Se usará un sistema de puntuación de 1 a 10 puntos de historia para estimar el esfuerzo que conllevaría terminarla. <br><br>
 Gestión de incidencias:<br><br>
