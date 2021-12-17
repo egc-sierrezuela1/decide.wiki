@@ -18,7 +18,7 @@
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
-* Fecha: 01/11/2021*
+* *Fecha: 01/11/2021*
 *** Asistentes:** Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
 *** Acuerdos tomados:**
    * Acuerdo 2021-01-01: Habrá un repositorio común en GitHub para los 3 grupos part, con ramas master y develop
