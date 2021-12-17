@@ -1,4 +1,4 @@
-# decide-part-sierrezuela-1
+# Decide-part-sierrezuela-1
 * grupo: 1
 * Curso escolar: 2021/2022
 * Asignatura: Evolución y gestión de la Configuración.
@@ -21,6 +21,6 @@
 * Fecha: 01/11/2021
 * Asistentes: Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
 * Acuerdos tomados:
-> * Acuerdo 2021-01-01: 
+   * Acuerdo 2021-01-01: 
 
 
