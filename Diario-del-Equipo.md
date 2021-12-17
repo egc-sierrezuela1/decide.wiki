@@ -11,14 +11,14 @@
 * [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)
 
 ## Resumen del total de reuniones mantenidas por el equipo
-* Total de reuniones: 
-* Reuniones mantenidas de forma online:
+* Total de reuniones: 9
+* Reuniones mantenidas de forma online: 9
 * Reuniones mantenidas de forma presencial: 0
-* Total de tiempo empleado en reuniones online:
+* Total de tiempo empleado en reuniones online: 5 horas 35 minutos
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
-* **Fecha: 01/11/2021**
+* **Fecha: 01/11/2021 - Duración: 1 hora 15 minutos**
 * **Asistentes:** Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
 * **Acuerdos tomados:**
    * Acuerdo 2021-01-01: Habrá un repositorio común en GitHub para los 3 grupos part, con ramas master y develop
@@ -28,7 +28,7 @@
    * Acuerdo 2021-01-05: Se velará por mantener el diálogo incluso en momentos de conflicto, y tratar de resolver todos ellos de forma interna
 
 ## ACTA 2021-02
-* **Fecha: 15/11/2021**
+* **Fecha: 15/11/2021 - Duración: 30 minutos**
 * **Asistentes:** Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
 * **Acuerdos tomados:**
    * Acuerdo 2021-02-01: Se ha dado una semana de margen para estudiar las posibles funcionalidades a añadir al sistema, hasta la próxima reunión, donde se comentarán las propuestas y se elegirán las mejor valoradas para ser implementadas en el proyecto.
@@ -38,7 +38,7 @@
    * Acuerdo 2021-02-05: La siguiente reunión será convocada al final de la que está en curso.
 
 ## ACTA 2021-03
-* **Fecha: 22/11/2021**
+* **Fecha: 22/11/2021 - Duración: 1 hora**
 * **Asistentes:** Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
 * **Acuerdos tomados:**
    * Acuerdo 2021-03-01: Se ha establecido el sistema de etiquetado que se va a usar en las Issues en GitHub. Queda resuelto de la siguiente manera:
@@ -50,5 +50,66 @@
 
    * Acuerdo 2021-03-02: Se han creado algunas tareas en GitHub como notas o comentarios por un problema a la hora de convertirlas a issues a la espera de resolverlo con el profesor en la próxima sesión de prácticas.
    * Acuerdo 2021-03-03: Las primeras funcionalidades que se han decidido implementar son las siguientes:
+     * Cabina:
+        * Mejorar la interfaz de usuario.
+        * Formulario de sugerencias sobre un nuevo tema de votos.
+        * Recuento de votos de la propuesta a votar.
+     * PostProc:
+        * Ley de paridad.
+        * Ley d'Hont.
+        * Soporte para múltiples votaciones.
 
+## ACTA 2021-04
+* **Fecha: 25/11/2021 - Duración: 45 minutos**
+* **Asistentes:** 
+   * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez, Javier Ramos Arrondo y Francisco Javier Rodríguez Elena.
+   * EGC-PART-SIERREZUELA-2: Jorge Hernestrosa-Ruiz Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
+   * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón, Jesús Roldán Cadena y Lucía Torres Gómez.
+* **Acuerdos tomados:**
+   * Acuerdo 2021-04-01: Las reuniones con los otros grupos de sierrezuela se mantendrán de manera online en el nuevo servidor de Discord creado.
+   * Acuerdo 2021-04-02: Se ha establecido un patrón común a los tres grupos para la creación de ramas e issues:
+      * Nombre de la rama de la issue:
+         * feature/modulo-id_issue 
+         * test/modulo-id_issue
+      * Nombre issue:
+         * Indicar feature a desarrollar.
+         * Descripción: explicar claramente lo que se desea conseguir con la feature.
+         * A cada issue se le asignarán las etiquetas correspondientes.
 
+## ACTA 2021-05
+* **Fecha: 25/11/2021 - Duración: 30 minutos**
+* **Asistentes:** Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
+* **Acuerdos tomados:**
+   * Acuerdo 2021-05-01: Se han realizado las primeras asignaciones de trabajo sobre las issues. Se encuentran detallados en GitHub.
+
+## ACTA 2021-06
+* **Fecha: 30/11/2021 - Duración: 30 minutos**
+* **Asistentes:** Servando Figueroa, Javier Ramos, Francisco Javier Rodríguez
+* **Acuerdos tomados:**
+   * Acuerdo 2021-06-01: Para tratar las integraciones se crearán nuevas issues que se dediquen únicamente a la integración.
+   * Acuerdo 2021-06-02: Se han repasado los progresos sobre las primeras issues, las dos primeras de cabina se encuentran ya en revisión.
+
+## ACTA 2021-07
+* **Fecha: 02/12/2021 - Duración: 15 minutos**
+* **Asistentes:** Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
+* **Acuerdos tomados:**
+   * Acuerdo 2021-07-01: Se creará una nueva issue para opacar la cabina a aquellos usuarios que no pertenecen al censo de una votación.
+   * Acuerdo 2021-07-02: La integración del formulario con el css se ha completado. Además se ha corregido el proceso de login.
+
+## ACTA 2021-08
+* **Fecha: 10/12/2021 - Duración: 20 minutos**
+* **Asistentes:** Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
+* **Acuerdos tomados:**
+   * Acuerdo 2021-08-01: Se ha completado la plantilla de gestión de commits.
+   * Acuerdo 2021-08-02: Al trabajar sobre la tarea de recuento, Javier ha visto que la tarea de opacar la cabina a quien no pertenece a la votación debe seguir en revisión por un pequeño error en el logout de la cabina.
+   * Acuerdo 2021-08-03: Se han creado dos nuevas issues para realizar validaciones en la cabina de voto.
+   * Acuerdo 2021-08-04: La repartición de las tareas de postprocesado se encuentra ya en el tablero de GitHub.
+
+## ACTA 2021-09
+* **Fecha: 17/12/2021 - Duración: 30 minutos**
+* **Asistentes:** Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
+* **Acuerdos tomados:**
+   * Acuerdo 2021-09-01: Se ha rellenado el formulario para la entrega M2, que ha servido de resumen para ver los progresos en curso.
+   * Acuerdo 2021-09-02: El despliegue en Heroku HA SIDO realizado por Francisco Javier y Servando.
+   * Acuerdo 2021-09-03: Se han añadido varias issues a los tableros de GitHub. Nuevos métodos de postprocesado y algunas relacionadas con cabina.
+   * Acuerdo 2021-09-04: Javier va a trasladar los acuerdos tomados en todas las actas redactadas al diario del grupo de la Wiki de GitHub.
