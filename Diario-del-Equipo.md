@@ -1,4 +1,4 @@
-### decide-part-sierrezuela-1
+# decide-part-sierrezuela-1
 * grupo: 1
 * Curso escolar: 2021/2022
 * Asignatura: Evolución y gestión de la Configuración.
@@ -16,11 +16,11 @@
 * Reuniones mantenidas de forma presencial:
 * Total de tiempo empleado en reuniones online:
 
-### Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
+# Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
 * Fecha: 01/11/2021
 * Asistentes: Siamion Danko, Servando Figueroa, Luis Pardo, Javier Ramos, Francisco Javier Rodríguez
 * Acuerdos tomados:
-* * 
+> * Acuerdo 2021-01-01: 
 
 
