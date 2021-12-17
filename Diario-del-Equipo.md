@@ -1,0 +1,1 @@
+Esta es una plantilla propuesta para llevar el diario del equipo.
