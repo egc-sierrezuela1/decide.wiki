@@ -77,6 +77,8 @@ Como se detalló al inicio de la descripción de cabina, era necesaria la implem
 
 **Implementación de un formulario de sugerencia para nuevos temas sobre los que votar**
 
+Una vez se ha dedicado un incremento a la apariencia, se pasa a las funcionalidades que aportan una mayor variedad a la página. Decide, además de ser una plataforma de voto, ahora también será un altavoz para aquel que necesite lanzar una pregunta pero no goce de la capacidad y repercusión suficiente para ello. Se ha pensado por ejemplo en una comunidad de vecinos en la que le puedan llegar sugerencias al administrador para las formule en forma de preguntas a los propios vecinos.   
+
 **Implementación de un recuento de votos sobre la propuesta a votar**
 
 A aquellos usuarios que pertenecen al censo de una votación se les permite ahora ver el número total de personas que han participado en esa encuesta hasta el momento. Para ello, se hace una llamada en la vista de la cabina al módulo store para, mediante un filtro, extraer el número de votos que se han encontrado de una votación. El resultado se muestra en la misma interfaz debajo de la pregunta.
@@ -84,6 +86,36 @@ A aquellos usuarios que pertenecen al censo de una votación se les permite ahor
 **Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder**
 
 Un incremento que surgió a raíz del desarrollo de los anteriores y sirve como mejora de la seguridad y la privacidad de los asuntos por los que se vota era intentar garantizar al usuario y a aquellos que lanzaban las encuestas que a las votaciones sólo podían acceder las personas que estuviesen registradas en los censos correspondientes. Anteriormente no existía problema para que cualquier usuario autenticado, independientemente de si estaba inscrito en el censo o no, accediese y viese la pregunta que se lanzaba aunque después no se le permitiese votar. Mediante esta funcionalidad hemos garantizado que no sólo desde la página de inicio no se muestren aquellas votaciones en las que no se está censado, si no que incluso el intento de acceso a través de la url se ha limitado.
+
+***
+### Descripción de PostProc
+***
+El subsistema de PostProcesado está pensado para aplicar las leyes electorales sobre los resultados planos obtenidos descifrados en el módulo de mixnet. Este simplemente traduce los datos almacenados en store, para que luego postproc le aplique la fórmula conveniente. Se aplica una ponderación sobre los datos para recalcular el peso de cada voto según la ley que elija aplicar el creador de la votación. De los incrementos implementados, hasta un total de cinco, el más conocido probablemente sea el referido a la ley d'Hont, que corresponde a la ley electoral vigente en España y en otros muchos países. Además se proporciona a partir de ahora soporte para votaciones con más de una pregunta, dándole forma a cuestionarios mayores.
+
+Al igual que en el módulo de booth, todos los incrementos que se han realizado contienen su propio set de pruebas. Se detallan a continuación:
+* Soporte para múltiples preguntas.
+* Ley de paridad
+* Recuento Borda
+* Ley d'Hont
+* Sainte-Laguë
+
+### Vista arquitectónica
+
+Como se ha mencionado previamente, los votos pertenecientes a una votación se almacenan cifrados en el módulo store y se descifran en el subsistema de mixnet. A partir de ahí, el módulo de las votaciones envía un JSON a postproc en el que se indica el tipo de votación elegida junto a las opciones y el valor de los votos y los campos relevantes para procesar los resultados. Una vez se han aplicado las ponderaciones se envía otro JSON al módulo visualizer añadiéndole los valores obtenidos después del postprocesado para que se muestren por pantalla a través de tablas o gráficos. 
+
+### Vista funcional
+
+El JSON que llega al views.py incluye la pregunta con un tipo de procesado y las propias opciones que contiene, entre ellas el número de la opción en sí y los votos recibidos en total para cada una, junto con datos específicos del tipo de procesado. El método de post analiza y compara el type que recibe como parámetro para poder hacer la llamada al método oportuno para que realice el postprocesado.
+
+_Introducir aquí el método post_
+
+**Soporte para múltiples preguntas**
+
+**Ley de paridad**
+
+**Recuento borda**
+
+**Representaciones proporcionales**
 
 ## Visión global del proceso de desarrollo
 
