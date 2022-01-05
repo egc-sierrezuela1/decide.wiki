@@ -10,10 +10,10 @@
 * [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)
 
 ## Resumen del total de reuniones mantenidas por el equipo
-* Total de reuniones: 10
-* Reuniones mantenidas de forma online: 10
+* Total de reuniones: 11
+* Reuniones mantenidas de forma online: 11
 * Reuniones mantenidas de forma presencial: 0
-* Total de tiempo empleado en reuniones online: 6 horas
+* Total de tiempo empleado en reuniones online: 6 horas 30 minutos
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
@@ -121,3 +121,12 @@
    * Acuerdo 2021-10-02: Sus tareas sobre los test han sido reasignadas sin necesidad de reunión a través de WhatsApp y se encuentran en GitHub.
    * Acuerdo 2021-10-03: Tras esta pequeña reunión se va a realizar la integración de forma conjunta de las features con sus respectivos test a la rama develop.
    * Acuerdo 2021-10-04: Las dos tareas de test que faltan por completar se integrarán una vez se finalicen, sin necesidad de que estén todos los miembros del grupo presentes.
+
+## ACTA 2022-01
+* **Fecha: 05/01/2022 - Duración: 30 minutos**
+* **Asistentes:** Siamion Danko, Servando Figueroa, Javier Ramos, Francisco Javier Rodríguez
+* **Acuerdos tomados:**
+   * Acuerdo 2022-01-01: Se ha repasado la situación actual, tras realizar las primeras integraciones con los grupos part.
+   * Acuerdo 2022-01-02: Siamion y Javier se encargarán de trasladar los documentos del proyecto al repositorio del grupo.
+   * Acuerdo 2022-01-03: Francisco Javier y Servando están corrigiendo pequeños errores de código fruto de la integración.
+   * Acuerdo 2022-01-04: En los próximos días debemos estar muy atentos a posibles modificaciones por parte de los otros grupos part para el correcto funcionamiento de las integraciones.
