@@ -51,9 +51,35 @@ Una vez conocemos todas y cada una de las partes de las que se compone el sistem
 
 Como se puede observar, a pesar de que se trata de una aplicación muy modularizada y cada uno de ellos tiene una función característica que lo hace indispensable, existen múltiples conexiones entre ellos para desempeñar una funcionalidad común. Nuestro grupo part se ha centrado en realizar incrementos para los módulos de booth y postproc, y se detallarán a continuación.
 
-### Descripción de booth
+***
+### Descripción de Booth
+***
+El subsistema de Cabina se encarga de mostrar en una interfaz las votaciones que se encuentran en curso. Esta permite a los usuarios acceder al formulario de votación siempre y cuando esta se haya iniciado y el votante esté dentro del censo que le autoriza a votar. Antes de desarrollar los incrementos en este módulo, únicamente se podía acceder a una votación concreta a través de la url, con el identificador específico correspondiente. En cualquier otro caso, se lanzaba un error 404. La funcionalidad principal que se ha añadido ha sido la introducción de una interfaz intermedia que sirva como menú y a partir de ahí poder navegar por la cabina con mayor libertad.
 
+En total  se han producido 4 incrementos en este módulo, con sus respectivas validaciones y pruebas, además de algunas correcciones sobre el sistema que se recibió. Aquí se muestra una lista con todos ellos, que más tarde se detallarán:
+* Mejora de la interfaz de usuario.
+* Implementación de un formulario de sugerencia para nuevos temas sobre los que votar.
+* Implementación de un recuento de votos sobre la propuesta a votar.
+* Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder.
 
+### Vista arquitectónica
+
+El subsistema de booth muestra las votaciones abiertas en las que está censada la persona que le entrega el módulo de voting en forma de un JSON que contiene todos los datos pertenecientes a ella y almacena los resultados cifrados del voto del usuario en el módulo store.
+Además se han hecho llamadas a los módulos de auth para el inicio y la persistencia de la sesión y census a través de una petición a la base de datos para comprobar aquellas votaciones en las que el usuario estaba censado.
+
+### Vista funcional
+
+A continuación se explican en detalle los incrementos funcionales que se han realizado sobre este módulo.
+
+**Mejora de la interfaz de usuario**
+
+Como se detalló al inicio de la descripción de cabina, era necesaria la implementación de una interfaz intermedia a la que el usuario pudiese acceder sin necesidad de ser redirigido directamente a una votación.
+
+**Implementación de un formulario de sugerencia para nuevos temas sobre los que votar**
+
+**Implementación de un recuento de votos sobre la propuesta a votar**
+
+**Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder**
 
 
 ## Visión global del proceso de desarrollo
