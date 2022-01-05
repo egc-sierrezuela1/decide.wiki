@@ -79,8 +79,11 @@ Como se detalló al inicio de la descripción de cabina, era necesaria la implem
 
 **Implementación de un recuento de votos sobre la propuesta a votar**
 
+A aquellos usuarios que pertenecen al censo de una votación se les permite ahora ver el número total de personas que han participado en esa encuesta hasta el momento. Para ello, se hace una llamada en la vista de la cabina al módulo store para, mediante un filtro, extraer el número de votos que se han encontrado de una votación. El resultado se muestra en la misma interfaz debajo de la pregunta.
+
 **Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder**
 
+Un incremento que surgió a raíz del desarrollo de los anteriores y sirve como mejora de la seguridad y la privacidad de los asuntos por los que se vota era intentar garantizar al usuario y a aquellos que lanzaban las encuestas que a las votaciones sólo podían acceder las personas que estuviesen registradas en los censos correspondientes. Anteriormente no existía problema para que cualquier usuario autenticado, independientemente de si estaba inscrito en el censo o no, accediese y viese la pregunta que se lanzaba aunque después no se le permitiese votar. Mediante esta funcionalidad hemos garantizado que no sólo desde la página de inicio no se muestren aquellas votaciones en las que no se está censado, si no que incluso el intento de acceso a través de la url se ha limitado.
 
 ## Visión global del proceso de desarrollo
 
