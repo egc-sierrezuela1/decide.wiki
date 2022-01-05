@@ -11,7 +11,7 @@
 | [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | Contenido de la celda  |
 
-## Enlaces de interés
+## Enlaces de interés:
 [repositorio de código](https://github.com/egc-sierrezuela1/decide)
 
 sistema desplegado
