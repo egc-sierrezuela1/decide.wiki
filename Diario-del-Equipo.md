@@ -6,7 +6,6 @@
 ## Miembros del grupo
 * [Danko, Siamion](https://github.com/siadan)
 * [Figueroa Gómez, Servando](https://github.com/Servandofg12)
-* [Pardo López, Luis](https://github.com/luiparlop1)
 * [Ramos Arrondo, Javier](https://github.com/javramarr1)
 * [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)
 
