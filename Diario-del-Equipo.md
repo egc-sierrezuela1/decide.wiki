@@ -1,5 +1,5 @@
 # Decide-part-sierrezuela-1
-* grupo: 1
+* Grupo: 1
 * Curso escolar: 2021/2022
 * Asignatura: Evolución y gestión de la Configuración.
 
