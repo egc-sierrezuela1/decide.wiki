@@ -13,4 +13,4 @@
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/egc-sierrezuela1/decide)
-* [sistema desplegado](https://egc-sierrezuela1.herokuapp.com/)
+* [Desplige Heroku](https://egc-sierrezuela1.herokuapp.com/)
