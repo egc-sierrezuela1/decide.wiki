@@ -5,3 +5,7 @@ Esta es la página principal de la wiki de egc-sierrezuela1/decide, un repositor
 * [Gestión de commits](https://github.com/egc-sierrezuela1/decide/wiki/Gesti%C3%B3n-de-Commits)
 * [Gestión de incidencias](https://github.com/egc-sierrezuela1/decide/wiki/Gesti%C3%B3n-de-incidencias)
 * [Gestión de código fuente](https://github.com/egc-sierrezuela1/decide/wiki/Gesti%C3%B3n-del-c%C3%B3digo-fuente)
+
+Enlace de interes:
+* [Repositorio General](https://github.com/egc-sierrezuela/decide)
+* [Despliegue Heroku](https://egc-sierrezuela1.herokuapp.com/)
