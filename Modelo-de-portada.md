@@ -1,5 +1,5 @@
 # Decide-part-sierrezuela-1
-* grupo: 1
+* Grupo: 1
 * Curso escolar: 2021/2022
 * Asignatura: Evolución y gestión de la Configuración.
 
@@ -13,4 +13,4 @@
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/egc-sierrezuela1/decide)
-* [Desplige Heroku](https://egc-sierrezuela1.herokuapp.com/)
+* [Despliegue Heroku](https://egc-sierrezuela1.herokuapp.com/)
