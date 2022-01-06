@@ -113,9 +113,21 @@ _Introducir aquí el método post_
 
 **Ley de paridad**
 
+La primera forma de recuento añadida ha sido la ley de paridad. Gracias a ella se permite que, dependiendo del número de hombres y mujeres que participan en la votación, los votos se ponderen para conseguir que los votos de ambos géneros tengan el mismo valor. Por ejemplo, supongamos que en una encuesta participan 5 hombres y 7 mujeres, pues la fórmula se encargará de regular los coeficientes para que el peso de los votos de los hombres se equiparen a los de las mujeres, en un modelo que busca la igualdad.
+
+_Incluir la función del código y explicarla_
+
 **Recuento borda**
 
+Algo diferente y más complejo al modelo de votación anterior es el recuento Borda. Se necesita para poder aplicar este tipo de postprocesado la posibilidad de votar según un orden de preferencia, y no elegir simplemente una opción. El votante ordena las opciones en función de sus gustos de mayor a menor y a partir de entonces se aplican las ponderaciones. El proceso de Borda es el siguiente. En primer lugar, se le asigna un coeficiente n menor o igual al número de opciones al valor preferido en la ordenación. Acto seguido se continúa con el siguente elemento de la lista, el que se multiplica por un coeficiente de n-1. Con los valores sucesivos en el orden de preferencia se aplica el mismo procedimiento hasta que el último elemento de la lista tenga un coeficiente multiplicador de 1.
+
+_Incluir la función del código y explicarla_
+
 **Representaciones proporcionales**
+
+Los sistemas de representación proporcionales son aquellos sistemas electorales en los que el porcentaje de votos escrutados sobre cada opción determina de una manera proporcional el valor de los mismos en el resultado final. Este tipo de leyes pueden resultar muy beneficiosas porque el umbral de votos desperdiciados, o que poseen un valor bajo, es casi insignificante. Además es muy útil para que se disminuya la diferencia en peso entre zonas con censos muy extensos de aquellas con censos más reducidos, véase en el sistema electoral de nuestro país, siguiendo la ley d'Hont. Por contra, es mucho más difícil obtener sorpresas en votaciones en las que ya existen opciones asentadas.
+
+
 
 ## Visión global del proceso de desarrollo
 
