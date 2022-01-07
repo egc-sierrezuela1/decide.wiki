@@ -132,9 +132,39 @@ def post(self, request):
         return Response(out)
 ```
 
-Como se puede observar, la request posee un campo "type" que indica el tipo de recuento que se va a aplicar en ese postprocesado. Se llama a las funciones que se han implementado y se van a explicar a continuación, y son estas las que devuelven el resultado concreto.
+Esta función que se muestra a continuación sirve para hacer un postprocesado básico, sin aplicar ningún valor proporcional a los votos, simplemente los traslada. Es la función creada por defecto, junto a la que se han añadido los nuevos métodos a partir de leyes diferentes.
+
+```
+    def identity(self, options):
+        out = []
+
+        for opt in options:
+            out.append({
+                **opt,
+                'postproc': opt['votes'],
+            })
+
+        out.sort(key=lambda x: -x['postproc'])
+        return out
+```
+
+
+Como se puede observar, la request posee un campo `type` que indica el tipo de recuento que se va a aplicar en ese postprocesado. Se llama a las funciones que se han implementado y se van a explicar a continuación, y son estas las que devuelven el resultado concreto.
 
 **Soporte para múltiples preguntas**
+
+Actualmente Decide, sólo contaba con la posibilidad de votar sobre una única pregunta. La intención es permitir que los cuestionarios puedan incluir más de una pregunta. Para ello se han tenido que aplicar cambios en los módulo de votación y cabina, y realizar alguna pequeña modificación en el método de postprocesado para que esta nueva funcionalidad sea soportada.
+
+```
+        questions = request.data
+
+        for q in questions:
+            result = None
+            t = q['type']
+            opts = q['options']
+```
+
+Estas líneas añadidas al método post que se mostró con anterioridad permiten que ahora se puedan procesar cuestinarios con más de una pregunta, con la ventaja de que sobre cada una de ellas se comprueba el tipo y se opera sobre sus opciones.
 
 **Ley de paridad**
 
@@ -212,6 +242,43 @@ Para el recuento a través de Borda se ha comprobado que todos los votantes pone
 **Representaciones proporcionales**
 
 Los sistemas de representación proporcionales son aquellos sistemas electorales en los que el porcentaje de votos escrutados sobre cada opción determina de una manera proporcional el valor de los mismos en el resultado final. Este tipo de leyes pueden resultar muy beneficiosas porque el umbral de votos desperdiciados, o que poseen un valor bajo, es casi insignificante. Además es muy útil para que se disminuya la diferencia en peso entre zonas con censos muy extensos de aquellas con censos más reducidos, véase en el sistema electoral de nuestro país, siguiendo la ley d'Hont. Por contra, es mucho más difícil obtener sorpresas en votaciones en las que ya existen opciones asentadas.
+
+La ley d'Hont se trata de un método de promedio mayor utilizado en numerosos países para el reparto de votos en escaños. El proceso aplicado es el siguiente: primero obtenemos la opción con mayor número de votos y le asignamos un escaño o punto. Seguidamente, dividimos los votos de esa opción entre el número de puntos que tiene actualmente más 1 y lo almacenamos. Este resultado es el que ahora se va a utilizar como número de votos de la opción que ha obtenido el punto en la comparativa con los demás resultados de la votación. Este procedimiento se repite hasta que se hayan asignado todos los puntos o escaños.
+
+El sistema de Sainte-Lagüe se basa en el mismo principio de promedio mayor que la ley d’Hont. Sin embargo, este método penaliza con mayor severidad los partidos o opciones que ya hayan obtenido algún punto para que el reparto de escaños se haga de forma más equitativa. La penalización consiste en dividir el número de votos de la opción que ha conseguido un punto según la siguiente fórmula: n = nº de votos / (2*puntos obtenidos +1), donde el n obtenido es el nuevo número de votos que se va ha usar en la siguiente comparación.
+
+```
+    def proportional_representation(self, options, type): #EGC-GUADALENTIN
+        out = []
+        votes = []
+        points_for_opt = []
+        #Sainte Lague reparte los escaños de forma más equitativa, penalizando en mayor medida mientras más escaños tenga una opción
+        multiplier = 2 if type == 'SAINTE_LAGUE' else 1
+        points = options[0]['points']
+        zero_votes = True
+
+        for i in range(0, len(options)):
+            votes.append(options[i]['votes'])
+            points_for_opt.append(0)
+            if zero_votes is True and options[i]['votes'] != 0:
+                zero_votes = False
+
+        if zero_votes is False:
+            for i in range(0, points):
+                max_index = votes.index(max(votes))
+                points_for_opt[max_index] += 1
+                votes[max_index] = options[max_index]['votes'] / (multiplier * points_for_opt[max_index] + 1)
+
+        for i in range(0, len(options)):
+            out.append({
+                **options[i],
+                'postproc': points_for_opt[i],
+            })
+
+        out.sort(key=lambda x: (-x['postproc'], -x['votes']))
+        return out
+```
+Para ambas leyes se utiliza el mismo método, sin embargo existe un parámetro tipo que especifica de cual de las dos fórmulas se trata para que el multiplicador tenga un valor u otro. Ese coeficiente será de 2 en el caso de Sainte-Laguë, y 1 si se aplica la ley d'Hont.
 
 
 
