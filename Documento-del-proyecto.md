@@ -107,7 +107,32 @@ Como se ha mencionado previamente, los votos pertenecientes a una votación se a
 
 El JSON que llega al views.py incluye la pregunta con un tipo de procesado y las propias opciones que contiene, entre ellas el número de la opción en sí y los votos recibidos en total para cada una, junto con datos específicos del tipo de procesado. El método de post analiza y compara el type que recibe como parámetro para poder hacer la llamada al método oportuno para que realice el postprocesado.
 
-_Introducir aquí el método post_
+```
+def post(self, request):      
+
+        out = []
+        questions = request.data
+
+        for q in questions:
+            result = None
+            t = q['type']
+            opts = q['options']
+
+            if t == 'IDENTITY':
+                result = self.identity(opts)
+            if t == 'BORDA':
+                result = self.borda(opts)
+            if t == 'EQUALITY':
+                result = self.equality(opts)
+            if t == 'SAINTE_LAGUE' or t == 'HONDT':
+                result = self.proportional_representation(opts, t)
+                
+            out.append({'type': t, 'options': result})
+
+        return Response(out)
+```
+
+Como se puede observar, la request posee un campo "type" que indica el tipo de recuento que se va a aplicar en ese postprocesado. Se llama a las funciones que se han implementado y se van a explicar a continuación, y son estas las que devuelven el resultado concreto.
 
 **Soporte para múltiples preguntas**
 
@@ -115,13 +140,74 @@ _Introducir aquí el método post_
 
 La primera forma de recuento añadida ha sido la ley de paridad. Gracias a ella se permite que, dependiendo del número de hombres y mujeres que participan en la votación, los votos se ponderen para conseguir que los votos de ambos géneros tengan el mismo valor. Por ejemplo, supongamos que en una encuesta participan 5 hombres y 7 mujeres, pues la fórmula se encargará de regular los coeficientes para que el peso de los votos de los hombres se equiparen a los de las mujeres, en un modelo que busca la igualdad.
 
-_Incluir la función del código y explicarla_
+```
+    def equality(self, options):
+        out = []
+        n_women = 0
+        n_men = 0
+        rel = 0.
+        is_men_greater = False
+
+        for opt in options:
+            n_women += opt['votes_women']
+            n_men += opt['votes_men']
+
+        if n_women > n_men:
+            rel = n_men/n_women
+        else:
+            rel = n_women/n_men
+            is_men_greater = True
+
+        for opt in options:
+            votes = 0
+            if is_men_greater:
+                votes = opt['votes_women'] + opt['votes_men']*rel
+            else:
+                votes = opt['votes_men'] + opt['votes_women']*rel
+
+            out.append({
+                **opt,
+                'postproc': round(votes),
+            })
+
+        out.sort(key=lambda x: -x['postproc'])
+        return out
+```
+
+Para la aplicación de la ley de paridad, lo primero que se comprueba es el género predominante sobre el total de votantes para obtener la relación de proporcionalidad
 
 **Recuento borda**
 
 Algo diferente y más complejo al modelo de votación anterior es el recuento Borda. Se necesita para poder aplicar este tipo de postprocesado la posibilidad de votar según un orden de preferencia, y no elegir simplemente una opción. El votante ordena las opciones en función de sus gustos de mayor a menor y a partir de entonces se aplican las ponderaciones. El proceso de Borda es el siguiente. En primer lugar, se le asigna un coeficiente n menor o igual al número de opciones al valor preferido en la ordenación. Acto seguido se continúa con el siguente elemento de la lista, el que se multiplica por un coeficiente de n-1. Con los valores sucesivos en el orden de preferencia se aplica el mismo procedimiento hasta que el último elemento de la lista tenga un coeficiente multiplicador de 1.
 
-_Incluir la función del código y explicarla_
+```    
+def borda(self, options):
+        out = []
+
+        #Vamos a comprobar que todas las opciones cuentan con el mismo número de votos ordenados por preferencia. 
+        #Una lista de votes no puede tener dos valores y otra 1
+        nsize = len(options[0]['votes'])
+
+        for opt in options:
+            votos = 0
+            preference = 0
+            #Numero total de votos por questions para ordenar por preferencia
+            n = len(opt['votes'])        
+            if nsize == n:
+                while preference < n:
+                    #Preference es una variable que indica el orden de preferencia de las respuestas a las questions de las votaciones
+                    votos += (n-preference)* opt['votes'][preference]
+                    preference +=1
+            out.append({
+                    **opt,
+                    'postproc': votos,
+                })
+
+        out.sort(key=lambda x: -x['postproc'])
+        return out
+```
+
+Para el recuento a través de Borda se ha comprobado que todos los votantes ponen el mismo número de opciones a considerar. Aquellos que tengan una lista de un tamaño diferente se consideraran votos nulos. En las iteraciones se han declarado dos variables. La primera de ellas, `n`, indica el tamaño de la lista de votos para aplicarlo sobre el primer coeficiente. `Preference` indica el lugar en el orden en el que se encuentra el voto actual para extraerlo de la lista y aplicarle el descuento sobre el coeficiente.
 
 **Representaciones proporcionales**
 
