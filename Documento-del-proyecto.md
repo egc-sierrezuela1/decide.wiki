@@ -286,7 +286,7 @@ Para ambas leyes se utiliza el mismo método, sin embargo existe un parámetro t
 Para afrontar el proceso de desarrollo para la implementación de nuestros incrementos, lo hemos dividido en diferentes etapas: _Creación de incidencias, Desarrollo, Revisión, Testeo e Integración_. Todas estas etapas, a excepción de la _Integración_, se realizan en el repositorio del subgrupo que se encarga de la implementación del correspondiente incremento. En el caso de la _Integración_, se realiza en el repositorio general del equipo.
 
 ### Creación de incidencias
-Esta es la primera fase del proceso de desarrollo de un cambio o incremento. En esta etapa se deben crear las Issues de GitHub tal y como viene explicado en el documento de [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias) de la wiki. Por lo general, las incidencias se crean por el Project Manager designado por cada grupo en la columna `Propuestas de cambio`, que más tarde se tendrán que aprobar por todo el grupo para pasarlas a `To Do`. Una vez realizado este procedimiento, se puede comenzar con la etapa de _Desarrollo_.
+Esta es la primera fase del proceso de desarrollo de un cambio o incremento. En esta etapa se deben crear las `Issues` de GitHub tal y como viene explicado en el documento de [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias) de la wiki. Por lo general, las incidencias se crean por el Project Manager designado por cada grupo en la columna `Propuestas de cambio`, que más tarde se tendrán que aprobar por todo el grupo para pasarlas a `To Do`. Una vez realizado este procedimiento, se puede comenzar con la etapa de _Desarrollo_.
 
 ### Desarrollo
 Esta etapa comienza cuando un desarrollador decide abordar una incidencia, moviéndola de la columna `To Do` a la de `In Progress`. Acto seguido, el desarrollador debe crear una nueva rama, tal y como viene descrito en el documento de [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) de la wiki, y comenzar el seguimiento del tiempo de desarrollo mediante la aplicación Clockify. Si la tarea a realizar es de documentación, no es necesario crear una rama nueva, simplemente se procede a editar el documento correspondiente de la wiki.
@@ -295,7 +295,7 @@ Para comenzar a trabajar en la incidencia, se debe tener el repositorio clonado 
 
 Si la tarea a realizar está asignada a varios desarrolladores debido a su complejidad, se aplicará la técnica de “Pair Programming” con la ayuda de un programa de comunicación como Discord.
 
-Cuando se haya terminado con la implementación y probado que funciona en local, se debe realizar un `commit` con los cambios utilizando la plantilla descrita en el documento [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits) de la wiki. Una vez realizado este paso, se procede a la fase de _Testeo_.
+Cuando se haya terminado con la implementación y probado que funciona en local, se debe realizar un `git commit` con los cambios utilizando la plantilla descrita en el documento [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits) de la wiki. Una vez realizado este paso, se procede a la fase de _Testeo_.
 
 ### Testeo
 Esta fase sólo tiene lugar si la tarea realizada es de código, debido a que la documentación, como es comprensible, no requiere de tests.
