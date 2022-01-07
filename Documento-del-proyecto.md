@@ -286,6 +286,22 @@ Para ambas leyes se utiliza el mismo método, sin embargo existe un parámetro t
 
 ## Entorno de desarrollo
 
+Todos los miembros del equipo han optado por utilizar el sistema operativo de Linux instalado para el desarrollo del proyecto. Esto no fue así desde el primer instante, ya que existen varias alternativas que se fueron descartando o dejando de utilizar porque no cumplían todos los requisitos mínimos necesarios para el correcto funcionamiento de las herramientas, o su rendimiento estaba por debajo de las expectativas. Máquinas virtuales como VirtualBox ni se han llegado a plantear como una opción. Aunque todos los integrantes del grupo tienen como sistema principal Windows para el uso diario, la instalación de Ubuntu (de distintas maneras) ha resultado ser la opción correcta.
+
+**WSL**, o Windows Subsystem for Linux, es un subsistema de Windows que aporta una interfaz que simula un Kernel de Linux, y permite correr aplicaciones propias de Ubuntu dentro del propio sistema Windows. Un miembro del equipo decidió utilizar esta vía hasta la aparición de la necesidad del uso de contenedores. Dado que no se trata de un kernel de Linux real, no se permiten realizar operaciones que involucren a su núcleo, como la construcción de controladores o cualquier otro movimiento que lo involucre y dependan de él, como es el caso de Docker.
+
+### Ubuntu
+
+Para instalar el sistema operativo, algunos han optado por hacer una partición del disco, mientras que otros se han decidido a conectar una memoria externa. En cualquier caso, es necesaria la descarga de la imagen de Linux en un USB preparado para el arranque con algún programa externo, como Rufus, para la instalación.
+
+Se reinicia el ordenador y se accede a la BIOS para arrancar el sistema desde el USB. Al no tener todos los miembros el mismo terminal, las BIOS están organizadas de manera similar, pero diferentes. Pese a esto, todas deben tener un apartado de `boot` o arranque donde se puede elegir la opción deseada para iniciar el equipo. Elegimos la entrada del USB, y a partir de ahí se empieza a instalar el sistema operativo. Durante el proceso de configuración debemos elegir el lugar donde se va a almacenar y el tamaño del disco que se le debe asignar. Una vez tengamos se terminen de suceder las ventanas de configuración tendremos todo listo y ya podremos comenzar a navegar a través de un sistema Linux. Faltaría entonces instalar las herramientas de trabajo necesarias para comenzar con el proyecto.
+
+### Herramientas para el desarrollo del proyecto
+
+Como entorno de desarrollo IDE, todos los integrantes tienen instalado el Visual Studio Code como se recomendaba desde la asignatura, ya que otorga una mayor versatilidad y facilidad para instalar extensiones sobre los lenguajes de programación que otras como Eclipse. Al ser un proyecto a raíz del framework de Django (Django es un framework desarrollado desde una base de Python aunque las vistas de decide combinan otros como Vue y Javascript), se instalaron los plugin de Python y algunos snippets de otros lenguajes como JavaScript para eliminar errores que se muestran en las vistas, que no son tal, pero se suprimen las líneas que subrayan como error al código. El único indispensable es el de Python.
+
+Una vez instalado el Visual Studio, el resto de herramientas se mencionan en las prácticas de la asignatura y se han seguido los procedimientos que se han explicado para su instalación y uso. A continuación se detallará un poco la forma de obtenerlas y cómo trabajar con ellas.
+
 ## Ejercicio de propuesta de cambio
 
 ## Conclusiones y trabajo futuro
