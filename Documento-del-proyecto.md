@@ -327,9 +327,13 @@ Se reinicia el ordenador y se accede a la BIOS para arrancar el sistema desde el
 
 ### Herramientas para el desarrollo del proyecto
 
-Como entorno de desarrollo IDE, todos los integrantes tienen instalado el Visual Studio Code como se recomendaba desde la asignatura, ya que otorga una mayor versatilidad y facilidad para instalar extensiones sobre los lenguajes de programación que otras como Eclipse. Al ser un proyecto a raíz del framework de Django (Django es un framework desarrollado desde una base de Python aunque las vistas de decide combinan otros como Vue y Javascript), se instalaron los plugin de Python y algunos snippets de otros lenguajes como JavaScript para eliminar errores que se muestran en las vistas, que no son tal, pero se suprimen las líneas que subrayan como error al código. El único indispensable es el de Python.
+Como entorno de desarrollo IDE, todos los integrantes tienen instalado el **Visual Studio Code** como se recomendaba desde la asignatura, ya que otorga una mayor versatilidad y facilidad para instalar extensiones sobre los lenguajes de programación que otras como Eclipse. Al ser un proyecto a raíz del framework de Django (Django es un framework desarrollado desde una base de Python aunque las vistas de decide combinan otros como Vue y Javascript), se instalaron los plugin de Python y algunos snippets de otros lenguajes como JavaScript para eliminar errores que se muestran en las vistas, que no son tal, pero se suprimen las líneas que subrayan como error al código. El único indispensable es el de Python.
 
 Una vez instalado el Visual Studio, el resto de herramientas se mencionan en las prácticas de la asignatura y se han seguido los procedimientos que se han explicado para su instalación y uso. A continuación se detallará un poco la forma de obtenerlas y cómo trabajar con ellas.
+
+Para completar la instalación del sistema Decide, hay que seguir algún paso más. Teniendo instalado **Python** en el equipo, se debe crear un espacio o **entorno virtual** sobre el que se pueda ejecutar la aplicación durante el desarrollo. Se crea mediante el comando `python3 -m venv <nombre>`, y se activa a través de `source <nombre>/bin/activate`. Si es la primera vez que se trabaja sobre el proyecto, además deberá instalar los requisitos y ajustar la base de datos a su sistema mediante postgres. 
+
+Además del conjunto de pruebas ya existente, se ha descargado la extensión webdriver de Chrome para la creación de test de navegación a través del framework de **Selenium**. Este permite simular los movimientos que ejecutaría un usuario real frente a nuestra aplicación.
 
 ## Ejercicio de propuesta de cambio
 
