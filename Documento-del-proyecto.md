@@ -73,31 +73,129 @@ A continuación se explican en detalle los incrementos funcionales que se han re
 
 **Mejora de la interfaz de usuario**
 
-Como se detalló al inicio de la descripción de cabina, era necesaria la implementación de una interfaz intermedia a la que el usuario pudiese acceder sin necesidad de ser redirigido directamente a una votación.
+Como se detalló al inicio de la descripción de cabina, era necesaria la implementación de una interfaz intermedia a la que el usuario pudiese acceder sin necesidad de ser redirigido directamente a una votación. Para ello, ahora a través de la url `/booth/` se pide un inicio de sesión, tras el cual se muestra una pantalla donde se puede elegir entre entrar a una votación en la que se esté censado o realizar un formulario de sugerencia.
+
+```
+{% block content %}
+<div id="app-booth">
+<nav class="navbar navbar-light bg-info">
+    <a class="navbar-brand" href="#">
+      <img src="../../static/booth/images/decideD.png" width="40" height="30" class="d-inline-block align-top" alt="">
+      Decide
+    </a>
+    {% if usuario_valido == 1 %}
+    <b-navbar-nav class="me-auto" v-if="!signup">
+        <b-nav-item>
+            <a href="{% url "logout" %}">Logout</a>
+        </b-nav-item>
+    </b-navbar-nav>
+    {% endif %}
+</nav>
+<h1 class="display-2">Bienvenido, {{user}}</h1>
+<br>
+<br>
+<table class="table">
+
+    <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Formulario para sugerencias</th>
+          <th scope="col">Puede votar en estas votaciones:</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <th scope="row"></th>
+          <td><a id="id_sugerencias" href="sugerenciaformulario/">Formulario de sugerencia</a></td>
+          <td>
+            {% for s in sol %}
+            <p>ID del voto: {{s}} <a href="{{s}}">Acceder a la cabina del voto</a></p>
+            {% endfor %} 
+        </td>
+        </tr>
+</table>
+
+<div class="rounded mx-auto d-block" >
+    <img src="../../static/booth/images/votaciones.png"
+  </div>
+{% endblock %}
+```
+
+Aquí se puede ver el bloque de contenido de la página de inicio creada, donde en primer lugar se comprueba que el usuario sea válido para permitirle el acceso. Una vez verificada la identidad se muestran el enlace a la página del formulario de sugerencia y aquellas votaciones abiertas en las que el votante está censado. Esa información se recibe del método `get_pagina_inicio(request)` del `views.py`, que es el siguiente.
+
+```
+@login_required(login_url="/booth/login")
+def get_pagina_inicio(request):
+    res = []
+    sol = []
+    template = 'booth/inicio.html'
+    user_actual = request.user
+    usuario_valido = User.objects.all().filter(id=user_actual.id).count()
+    num_censos_votante_actual = Census.objects.all().filter(voter_id=user_actual.id).count()
+    censos_votante_actual = Census.objects.all().filter(voter_id=user_actual.id)
+    for censo in censos_votante_actual:
+        voto_valido = Voting.objects.all().filter(id=censo.voting_id)
+        if voto_valido[0].end_date != None:
+            if voto_valido[0].end_date.strftime('%Y-%m-%d %H:%M') < datetime.today().strftime('%Y-%m-%d %H:%M'):
+                res.append(True)
+                sol.append(censo.voting_id)
+        else:
+            res.append(False)
+            sol.append(censo.voting_id )
+    x = list(zip(res,sol))
+    u = []
+    for t,y in x:
+        if t == False:
+            u.append(y)
+    sol = u
+    return render(request, template, {"censos": censos_votante_actual, "num_censos":num_censos_votante_actual,
+            "user":user_actual, "usuario_valido": usuario_valido,"res":res,"sol":sol})
+```
+
+Como se puede observar, previamente al método se exige que se haya iniciado la sesión para que se muestre la vista.
 
 **Implementación de un formulario de sugerencia para nuevos temas sobre los que votar**
 
-Una vez se ha dedicado un incremento a la apariencia, se pasa a las funcionalidades que aportan una mayor variedad a la página. Decide, además de ser una plataforma de voto, ahora también será un altavoz para aquel que necesite lanzar una pregunta pero no goce de la capacidad y repercusión suficiente para ello. Se ha pensado por ejemplo en una comunidad de vecinos en la que le puedan llegar sugerencias al administrador para las formule en forma de preguntas a los propios vecinos.   
+Una vez se ha dedicado un incremento a la apariencia, se pasa a las funcionalidades que aportan una mayor variedad a la página. Decide, además de ser una plataforma de voto, ahora también será un altavoz para aquel que necesite lanzar una pregunta pero no goce de la capacidad y repercusión suficiente para ello. Se ha pensado por ejemplo en una comunidad de vecinos en la que le puedan llegar sugerencias al administrador para las formule en forma de preguntas a los propios vecinos.
+
+En el formulario se exigen un título, la fecha en la que se pretenda hacer y un cuadro de texto para que la persona exponga los motivos que le llevan a sugerir esa votación.   
 
 **Implementación de un recuento de votos sobre la propuesta a votar**
 
 A aquellos usuarios que pertenecen al censo de una votación se les permite ahora ver el número total de personas que han participado en esa encuesta hasta el momento. Para ello, se hace una llamada en la vista de la cabina al módulo store para, mediante un filtro, extraer el número de votos que se han encontrado de una votación. El resultado se muestra en la misma interfaz debajo de la pregunta.
 
+`context['votos'] = Vote.objects.all().filter(voting_id=voting_id).count()`
+
+Se pasa por el context la petición de los votos pertenecientes a la votación a la que se ha accedido y se traslada el dato a la vista.
+
 **Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder**
 
 Un incremento que surgió a raíz del desarrollo de los anteriores y sirve como mejora de la seguridad y la privacidad de los asuntos por los que se vota era intentar garantizar al usuario y a aquellos que lanzaban las encuestas que a las votaciones sólo podían acceder las personas que estuviesen registradas en los censos correspondientes. Anteriormente no existía problema para que cualquier usuario autenticado, independientemente de si estaba inscrito en el censo o no, accediese y viese la pregunta que se lanzaba aunque después no se le permitiese votar. Mediante esta funcionalidad hemos garantizado que no sólo desde la página de inicio no se muestren aquellas votaciones en las que no se está censado, si no que incluso el intento de acceso a través de la url se ha limitado.
 
+```
+        censos_votante_actual = Census.objects.all().filter(voter_id=voter_id)
+        puede_votar = False
+        for censo in censos_votante_actual:
+            if not puede_votar:
+                if voting_id == censo.voting_id:
+                    puede_votar = True
+        context["puede_votar"] = puede_votar#con esto nos lo llevamos a la vista
+```
+
+Con este bucle y estas condiciones dentro del método `def get_context_data(self, **kwargs)` de la clase de boothView se comprueba si la persona que intenta acceder a la votación está incluida en el censo
+
 ***
 ### Descripción de PostProc
 ***
-El subsistema de PostProcesado está pensado para aplicar las leyes electorales sobre los resultados planos obtenidos descifrados en el módulo de mixnet. Este simplemente traduce los datos almacenados en store, para que luego postproc le aplique la fórmula conveniente. Se aplica una ponderación sobre los datos para recalcular el peso de cada voto según la ley que elija aplicar el creador de la votación. De los incrementos implementados, hasta un total de cinco, el más conocido probablemente sea el referido a la ley d'Hont, que corresponde a la ley electoral vigente en España y en otros muchos países. Además se proporciona a partir de ahora soporte para votaciones con más de una pregunta, dándole forma a cuestionarios mayores.
+El subsistema de PostProcesado está pensado para aplicar las leyes electorales sobre los resultados planos obtenidos descifrados en el módulo de mixnet. Este simplemente traduce los datos almacenados en store, para que luego postproc le aplique la fórmula conveniente. Se aplica una ponderación sobre los datos para recalcular el peso de cada voto según la ley que elija aplicar el creador de la votación. De los incrementos implementados, hasta un total de cinco, el más conocido probablemente sea el referido a la ley d'Hont, que corresponde a la ley electoral vigente en España y en otros muchos países.
 
 Al igual que en el módulo de booth, todos los incrementos que se han realizado contienen su propio set de pruebas. Se detallan a continuación:
-* Soporte para múltiples preguntas.
 * Ley de paridad
 * Recuento Borda
 * Ley d'Hont
 * Sainte-Laguë
+
+El soporte para múltiples preguntas estaba pensado para su implementación, y de hecho se trabajó sobre él. Sin embargo, por pequeños problemas de coordinación, se han decidido eliminar finalmente los progresos sobre esa funcionalidad y dejarla como incremento futuro.
 
 ### Vista arquitectónica
 
@@ -151,21 +249,6 @@ Esta función que se muestra a continuación sirve para hacer un postprocesado b
 
 Como se puede observar, la request posee un campo `type` que indica el tipo de recuento que se va a aplicar en ese postprocesado. Se llama a las funciones que se han implementado y se van a explicar a continuación, y son estas las que devuelven el resultado concreto.
 
-**Soporte para múltiples preguntas**
-
-Actualmente Decide, sólo contaba con la posibilidad de votar sobre una única pregunta. La intención es permitir que los cuestionarios puedan incluir más de una pregunta. Para ello se han tenido que aplicar cambios en los módulo de votación y cabina, y realizar alguna pequeña modificación en el método de postprocesado para que esta nueva funcionalidad sea soportada.
-
-```
-        questions = request.data
-
-        for q in questions:
-            result = None
-            t = q['type']
-            opts = q['options']
-```
-
-Estas líneas añadidas al método post que se mostró con anterioridad permiten que ahora se puedan procesar cuestinarios con más de una pregunta, con la ventaja de que sobre cada una de ellas se comprueba el tipo y se opera sobre sus opciones.
-
 **Ley de paridad**
 
 La primera forma de recuento añadida ha sido la ley de paridad. Gracias a ella se permite que, dependiendo del número de hombres y mujeres que participan en la votación, los votos se ponderen para conseguir que los votos de ambos géneros tengan el mismo valor. Por ejemplo, supongamos que en una encuesta participan 5 hombres y 7 mujeres, pues la fórmula se encargará de regular los coeficientes para que el peso de los votos de los hombres se equiparen a los de las mujeres, en un modelo que busca la igualdad.
@@ -211,23 +294,18 @@ Para la aplicación de la ley de paridad, lo primero que se comprueba es el gén
 Algo diferente y más complejo al modelo de votación anterior es el recuento Borda. Se necesita para poder aplicar este tipo de postprocesado la posibilidad de votar según un orden de preferencia, y no elegir simplemente una opción. El votante ordena las opciones en función de sus gustos de mayor a menor y a partir de entonces se aplican las ponderaciones. El proceso de Borda es el siguiente. En primer lugar, se le asigna un coeficiente n menor o igual al número de opciones al valor preferido en la ordenación. Acto seguido se continúa con el siguente elemento de la lista, el que se multiplica por un coeficiente de n-1. Con los valores sucesivos en el orden de preferencia se aplica el mismo procedimiento hasta que el último elemento de la lista tenga un coeficiente multiplicador de 1.
 
 ```    
-def borda(self, options):
+    def borda(self, options):
         out = []
-
-        #Vamos a comprobar que todas las opciones cuentan con el mismo número de votos ordenados por preferencia. 
-        #Una lista de votes no puede tener dos valores y otra 1
-        nsize = len(options[0]['votes'])
 
         for opt in options:
             votos = 0
             preference = 0
             #Numero total de votos por questions para ordenar por preferencia
             n = len(opt['votes'])        
-            if nsize == n:
-                while preference < n:
-                    #Preference es una variable que indica el orden de preferencia de las respuestas a las questions de las votaciones
-                    votos += (n-preference)* opt['votes'][preference]
-                    preference +=1
+            while preference < n:
+                #Preference es una variable que indica el orden de preferencia de las respuestas a las questions de las votaciones
+                votos += (n-preference)* opt['votes'][preference]
+                preference +=1
             out.append({
                     **opt,
                     'postproc': votos,
@@ -339,6 +417,15 @@ Además del conjunto de pruebas ya existente, se ha descargado la extensión web
 
 ## Conclusiones y trabajo futuro
 
-El trabajo desarrollado en este proyecto por nosotros, el grupo egc-sierrezuela-1, ha pasado por distintas fases a lo largo del proceso, algunas más exitosas y otras en las que no se ha producido la coordinación perfecta para el correcto avance. Sin embargo, gracias a la documentación desarrollada al inicio del proyecto en la que se aclaraban las pautas a seguir en todos los momentos del proceso, se han podido enderezar y reconducir las situaciones de conflicto. En ese aspecto, como grupo part estamos muy satisfechos del camino seguido. Los documentos de gestión se generaron al inicio, por lo que se han seguido desde un primer momento, y se han mantenido un número de reuniones óptima para mantener un seguimiento constante de los progresos individuales de los miembros, por lo que ninguno se retrasado en exceso en tus tareas.
+El trabajo desarrollado en este proyecto por nosotros, el grupo egc-sierrezuela-1, ha pasado por distintas fases a lo largo del proceso, algunas más exitosas y otras en las que no se ha producido la coordinación perfecta para el correcto avance. Sin embargo, gracias a la documentación desarrollada al inicio del proyecto en la que se aclaraban las pautas a seguir en todos los momentos del proceso, se han podido enderezar y reconducir las situaciones de conflicto. En ese aspecto, como grupo part estamos muy satisfechos del camino seguido. Los documentos de gestión se generaron al inicio, por lo que se han consultado desde un primer momento, y se han mantenido un número de reuniones óptima para mantener un seguimiento constante de los progresos individuales de los miembros, por lo que ninguno se retrasado en exceso en tus tareas.
 
-Han surgido varios problemas, en especial en la integración, por que se han tomado decisiones que no han sido las más acertadas y podrían cambiar para futuros proyectos. En primer lugar, la idea de hacer un fork de un repositorio para cada grupo part quizás no haya sido la más brillante, ya que se ocultan más los procesos que va siguiendo cada grupo. Por otro lado, aunque la comunicación ha sido constante a través de servicios de mensajería directa, se han echado en falta más reuniones formales para el seguimiento conjunto como grupo. Y como error más importante, el dejar la integración total con los otros grupos como última tarea ha provocado que se hayan tenido que hacer muchas correcciones, cuando se supone que como mucho habría que hacer algún fix sencillo para terminar de encajar los módulos. Errores a corregir para los próximos proyectos software.
+Han surgido varios problemas, en especial en la integración, por que se han tomado decisiones que no han sido las más acertadas y deberían cambiar para futuros proyectos. En primer lugar, la idea de hacer un fork de un repositorio para cada grupo part quizás no haya sido la más brillante, ya que se ocultan más los procesos que va siguiendo cada grupo. Por otro lado, aunque la comunicación ha sido constante a través de servicios de mensajería directa, se han echado en falta más reuniones formales para el seguimiento conjunto como grupo. Y como error más importante, el dejar la integración total con los otros grupos como última tarea ha provocado que se hayan tenido que hacer muchas correcciones, cuando se supone que como mucho habría que hacer algún fix sencillo para terminar de encajar los módulos. Errores a corregir para los próximos proyectos software.
+
+Quedan pendientes como futuras implementaciones una serie de ideas que por diversos motivos se ha decidido no incluir en el proyecto por el momento.
+* Sería interesante añadir finalmente el soporte para múltiples preguntas, que a pesar de que se hicieron issues y se trabajó al respecto, se entendió mal el concepto y se decidió no incluir en la versión final para así evitar errores.
+* Se podría llegar al siguiente nivel en cuanto al formulario de sugerencias. En lugar de simplemente exponer lo que se quiere encuestar, permitir que el usuario cree una votación y sea el administrador quien decida si la lanza. Eso ahorraría trabajo a la persona a cargo de la administración y el usuario estaría seguro que se ha entendido bien lo que solicita.
+* Independientemente de que se implemente la función anterior, podría existir una pantalla en la que el administrador vea muestreadas todas las sugerencias que le han llegado, evitando así que tenga que entrar a la página de `/admin` a consultarlas.
+* Fuera de los módulos asignados a nuestro equipo de trabajo, sería útil hacer 'listas' de censos, es decir, para conjuntos de personas acostumbradas a participar en las mismas votaciones hacer que al crear una votación dirigida a ellos, se pueda seleccionar esa lista y automáticamente aparezcan en el censo todas esas personas.
+* Como un incremento mayor y mucho más costoso, se podría adaptar el código para entregarlo como aplicación móvil, algo mucho más al alcance de todos.
+
+Además de todos estos posibles incrementos, también sería bueno para el funcionamiento de la aplicación comprobar el código ya redactado en busca de posibles mejoras en rendimiento y refactorizaciones. Por último, como se ve en todas las páginas web, el estilo y diseño de la página se están constantemente actualizando, por lo que mejoras en el css deberían siempre estar incluidas como incremento.
