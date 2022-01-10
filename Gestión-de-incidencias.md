@@ -1,7 +1,5 @@
 # Creación de issues:
 
-Para el repositorio de egc-sierrezuela/decide, el encargado de crear las incidencias sera el Project Manager de cada equipo.
-
 ## El proceso será el siguiente:
 
 - El equipo de trabajo se reunirá de forma telemática para acordar qué incidencias se crearán.
