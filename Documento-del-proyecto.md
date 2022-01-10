@@ -6,27 +6,50 @@
 ## Miembros del grupo
 | Miembros | Implicacion |
 | ------------- | ------------- |
-| [Danko, Siamion](https://github.com/siadan)  | Contenido de la celda  |
-| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | Contenido de la celda  |
-| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
-| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | Contenido de la celda  |
+| [Danko, Siamion](https://github.com/siadan)  | 10 |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 10  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | 10  |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | 10  |
 
 ## Enlaces de interés:
-* [repositorio de código](https://github.com/egc-sierrezuela1/decide)
-* [sistema desplegado](https://egc-sierrezuela1.herokuapp.com/)
+* [Repositorio de código](https://github.com/egc-sierrezuela1/decide)
+* [Despliegue Heroku](https://egc-sierrezuela.herokuapp.com/)
 
 ## Indicadores del proyecto
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| [Danko, Siamion](https://github.com/siadan) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
-| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
-| [Ramos Arrondo, Javier](https://github.com/javramarr1) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
-| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Danko, Siamion](https://github.com/siadan) | 30 | 10  | 400  | 13 | 5 | Implementación de validaciones simples para el formulario de sugerencia, test de carga con Locust para la creación de sugerencias e implementación del recuento D'Hondt y Sainte Lagüe. |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 60  | 32  | 1920  | 11  | 14  | Desarrollo de login para cabina y formulario del modulo cabina, así como opacar que no pueda votar en los que no tiene permiso de censo. Implicación alta en la integración con los distintos tipos de recuento y votación. Despliegue con máquina virtual y Heroku con integración continua mediante GitHub Actions.  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1) | 55  | 8  | 384  | 10  | 9 | Desarrollo del formulario del módulo cabina, recuento de votos de la propuesta a votar que se muestra en la misma, recuento Borda en postproc. Implicación alta en la integración con los distintos tipos de recuento.  |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 19  | 584 | 6  | 15 | Desarrollo de login para cabina y formulario del modulo cabina, así como mejorar su interfaz gráfica y opacar que no pueda votar en los que no tiene permiso de censo. Implicación alta en la integración con los distintos tipos de recuento y votación.  Despliegue con máquina virtual y Heroku con integración continua mediante GitHub Actions. |
+
+Cabe destacar, que el compañero [Luis Pardo López](https://github.com/luiparlop1) participó activamente como miembro de nuestro grupo hasta diciembre, cuando abandonó el proyecto por haber aprobado la asignatura.
 
 ## Integración con otros equipos
-* [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): 
+* [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): Como el módulo de Voting y de Postproc están estrechamente relacionados entre sí, nos hemos integrado con el equipo 3 para poder aplicar los distintos tipos de recuento sobre las nuevas votaciones que se crean.
 
 ## Resumen ejecutivo
+
+Nuestro grupo ha desarrollado dentro del sistema Decide los módulos de Booth(Cabina) y PostProc. Se mantuvo, una vez se organizó el grupo part, una conversación en la que elegir qué grupo iba a hacer modificaciones sobre que módulo. Se entregó el acta fundacional, en la que se declaraban una serie de normas básicas para nuestro correcto funcionamiento como grupo. Posteriormente se dejó una semana de margen para pensar o investigar acerca de posibles incrementos. En una reunión se decidieron aplicar los incrementos funcionales que se detallarán posteriormente. Estos se comentaron con los otros grupos part para tener conciencia de cara a futuras integraciones comunes.
+
+La primera tarea referente al proyecto ha sido la de redactar los documentos de [gestión de código fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente), [gestión de incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias) y [gestión de commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits), por lo que el trabajo ha seguido el mismo patrón desde el primer momento.
+
+Como comentábamos anteriormente, se van a mencionar las funcionalidades implementadas como parte del proyecto, aunque más tarde se detallarán en la descripción del sistema. Comencemos con el módulo de cabina:
+* Mejora de la interfaz de usuario: Creación de una pantalla por la que navegar para realizar votaciones, sustituyendo a la antigua cabina única.
+* **Formulario de sugerencia para nuevos temas sobre los que votar:** Funcionalidad añadida a la cabina, no sólo se vota sino que ahora se pueden dar ideas sobre posibles encuestas futuras.
+* **Recuento de votos sobre la propuesta a votar:** Rápido conteo que permite a los votantes saber cuántas personas han participado en la votación, sin desvelar los votos por opción 
+* **Opacidad de la cabina:** Garantizar que la pantalla donde se muestra la votación sea segura y a ella no puedan acceder personas que no estén censadas ni tengan permisos para ello.
+
+Por su parte, el módulo de postprocesado se también se debe integrar con el módulo de votaciones que ha mejorado el grupo [egc-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide/wiki) y en el se han desarrollado numerosos tipos de recuento:
+* **Ley de paridad:** Igualar el valor del voto de hombres y mujeres de manera proporcional.
+* **Recuento Borda:** Asignar coeficientes en orden decreciente para votaciones que se realizan en orden de preferencia.
+* **Ley d'Hont:** Asignar escaños de manera proporcional entre todos los votos encontrados en el censo.
+* **Sainte-Laguë:** Similar a la ley d'Hont pero con penalizaciones mayores para un reparto más equitativo de escaños.
+
+Además de la realización de test para todos los incrementos, se han agregado también test de navegación a la cabina con `selenium` y test de carga para ver la capacidad de soporte del formulario de sugerencia con `locust`.
+
+Para el despliegue se han producido distintas condiciones. Nuestro repositorio, [egc-sierrezuela1](https://github.com/egc-sierrezuela1/decide) ha utilizado dos ramas: [deployDocker](https://github.com/egc-sierrezuela1/decide/tree/deployDocker) y [deployGitHubActions](https://github.com/egc-sierrezuela1/decide/tree/deployGitHubActions) que contienen los documentos de configuración necesarios para su despliegue en Docker y en Heroku combinado con la integración continua (gracias al archivo django.yml de la carpeta .github/Workflows), respectivamente. Por otro lado, el repositorio común ha optado por el uso de Vagrant en lugar de Docker (se encuentra en la rama [deployVagrant](https://github.com/egc-sierrezuela/decide/tree/deployVagrant)). El procedimiento para la integración continua y el despliegue en Heroku se ha vuelto a repetir, en la rama [deployGitHubActions](https://github.com/egc-sierrezuela/decide/tree/deployGitHubActions).
+
 
 ## Descripción del sistema
 El sistema Decide es una plataforma de voto educativa que se utiliza en esta asignatura y se caracteriza por la cantidad de módulos que intervienen en su funcionamiento. Estos permiten que exista la posibilidad de que diferentes grupos de trabajo puedan compenetrarse y trabajar a la par en partes totalmente separadas para obtener un proyecto software que proporcione como resultado una aplicación funcional y con capacidad de navegación a través de ella para dar uso a esas funcionalidades.
@@ -413,7 +436,118 @@ Para completar la instalación del sistema Decide, hay que seguir algún paso m�
 
 Además del conjunto de pruebas ya existente, se ha descargado la extensión webdriver de Chrome para la creación de test de navegación a través del framework de **Selenium**. Este permite simular los movimientos que ejecutaría un usuario real frente a nuestra aplicación.
 
+Como herramientas de despliegue se han utilizado distintas fórmulas para el repositorio pequeño part, y para el repositorio general. Como egc-sierrezuela-1 se ha optado por el despliegue de la aplicación en un contenedor de **Docker**, mientras que el repositorio conjunto ha optado por el despliegue con una máquina virtual con **Vagrant**. Para realizarlo de forma correcta accedemos a la rama `deployVagrant` del repositorio, y dentro de la carpeta Vagrant se encuentran todas las configuraciones previas para la creación de la máquina virtual. Desde esa ubicación ejecutamos el comando vagrant up(habría que borrar máquinas virtuales previas en las que se hayan montado decide con vagrant destroy). Se lanza decide en la máquina virtual y se accede al puerto 8080. Para navegar por la aplicación con el superuser habrá que crearlo, para ello se utiliza vagrant ssh.
+
+El despliegue en **Heroku** se aplica en la rama en la que también se hace la integración continua, `deployGitHubActions`. Para que todo esto se produzca se crea la carpeta oculta `.github/workflows`, que contiene dentro el fichero django.yml con las instrucciones de GitHub Actions para garantizar esa integración continua. El fichero tiene 3 jobs, dos de ellos de build que se ejecutan en paralelo y otro de deploy, con la información necesaria para lanzar la aplicación de Heroku.
+
+```
+deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: ${{github.ref == 'refs/heads/deployGitHubActions' }} 
+    steps:
+    - run: echo "🔎 The name of your branch is ${{ github.ref }}."
+    - uses: actions/checkout@v1
+    - uses: akhileshns/heroku-deploy@v3.12.12 # This is the action
+      with:
+          heroku_api_key: ${{secrets.HEROKU_API_KEY}}
+          heroku_app_name: "egc-sierrezuela"
+          heroku_email: "sierrezueladecide@gmail.com"
+    - run: heroku run -a egc-sierrezuela sh -c "python decide/manage.py shell -c \"from django.contrib.auth.models import User; User.objects.filter(username='admin') or User.objects.create_superuser('admin', 'admin@example.com', 'admin')\""
+```
+
+Como se puede observar, utiliza la api key de Heroku y un comando para lanzar el despliegue
+
 ## Ejercicio de propuesta de cambio
+Se propone como cambio en el proyecto realizar una pequeña modificación al recuento de votos según el método de representación proporcional, de forma que al emplear la ley D'Hondt, se aplique una penalización mayor a las opciones por punto conseguido. Para ello, se seguirán los pasos y reglas establecidos en los documentos [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias), [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) y [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits). 
+
+### Creación de Incidencia
+En primer lugar, se debe crear la incidencia en el tablero de Kanban de GitHub. Para ello, accederemos al [repositorio de nuestro grupo](https://github.com/egc-sierrezuela1/decide), entraremos en Projects y en postproc, puesto que se trata de un cambio en este módulo. Como esta incidencia ha surgido fuera de una reunión, se creará por el desarrollador en la columna `Propuestas de cambio` y se notificará al equipo, para que este le de el visto bueno y lo mueva a la columna `To Do`.
+El Project Manager se encargará de crear la `Issue`, con un título como: "Modificación Ley D'Hondt" y  una descripción como, por ejemplo: "Se modificará el algoritmo de recuento de representación proporcional para que la ley D'Hondt tenga mayor penalización por punto obtenido". Acto seguido se añadirán las etiquetas `functionality`, `location: backend`, `priority: low` y `type: internal`, debido a que se trata de la implementación de una funcionalidad del backend de prioridad baja y que solo se refiere a nuestro subgrupo. Al crear la `Issue`, GitHub generará un ID automáticamente. Para este ejemplo, supongamos que es #20.
+
+### Creación de rama
+En este paso, lo primero será clonar el repositorio, si es que no lo tenemos ya en local, mediante el comando:
+`git clone https://github.com/egc-sierrezuela1/decide.git`
+
+Acto seguido, entraremos en la carpeta donde hemos clonado el proyecto y cambiaremos a la rama develop con el comando:
+`git checkout develop`
+
+Ahora procederemos a la creación de la rama en la que vamos a trabajar, siguiendo las reglas especificadas en el documento de [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente). Como se trata de una feature de postproc con ID 20, la rama recibirá el nombre de "feature/postroc-20". Usamos el siguiente comando:
+`git branch feature/postproc-20`
+
+Por último, cambiaremos a la nueva rama mediante el comando:
+`git checkout feature/postproc-20`
+
+### Implementación
+Antes de empezar a modificar el código, deberemos iniciar sesión en Clockify, comenzar a cronometrar el tiempo y mover nuestra `Issue` a `In Progress`.
+Para implementar este cambio, deberemos acceder al módulo postproc en nuestro proyecto decide y abrir el archivo `views.py`. Aquí buscaremos la función "proportional_representation", que será que debamos modificar. La penalización por punto adquirido se hace mediante un multiplicador definido por la variable multiplier. En el caso actual de D'Hondt es igual a 1. Nosotros lo modificaremos para que sea 3 y por lo tanto el código quedaría así:
+
+```
+def proportional_representation(self, options, type):
+        out = []
+        votes = []
+        points_for_opt = []
+        #Sainte Lague reparte los escaños de forma más equitativa, penalizando en mayor medida mientras más escaños tenga una opción
+        multiplier = 2 if type == 'SAINTE_LAGUE' else 3
+        points = options[0]['points']
+        zero_votes = True
+
+        for i in range(0, len(options)):
+            votes.append(options[i]['votes'])
+            points_for_opt.append(0)
+            if zero_votes is True and options[i]['votes'] != 0:
+                zero_votes = False
+
+        if zero_votes is False:
+            for i in range(0, points):
+                max_index = votes.index(max(votes))
+                points_for_opt[max_index] += 1
+                votes[max_index] = options[max_index]['votes'] / (multiplier * points_for_opt[max_index] + 1)
+
+        for i in range(0, len(options)):
+            out.append({
+                **options[i],
+                'postproc': points_for_opt[i],
+            })
+
+        out.sort(key=lambda x: (-x['postproc'], -x['votes']))
+        return out
+```
+
+### Despliegue en local
+Ahora tendremos que comprobar que el cambio funciona, desplengando el proyecto en local. Primero tendremos que activar nuestro entorno virtual con:
+`source "nombre_del_entorno"/bin/activate`
+
+Acto seguido, entraremos en la carpeta de decide y lo iniciaremos con el comando:
+`python manage.py runserver`
+
+Finalmente, podemos crear una votación, votar, hacer el recuento y comprobar que el resultado obtenido coincide con el esperado. Hecho esto debemos parar nuestro cronómetro de Clockify y proceder con los siguientes pasos.
+
+### Commit y push del cambio
+Lo primero será añadir el archivo modificado al staging con el comando:
+`git add .`
+
+Ahora realizaremos el commit siguiendo el módelo de mensaje especificado en el documento de [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits):
+```
+git commit -m "Titulo: Modificación Ley D'Hondt
+
+Mensaje: Se ha modificado el método de representación proporcional para que D'Hondt tenga un multiplicador de 3 para la penalización por puntos
+
+Que queda por hacer: Nada
+
+ID: XX-01"
+```
+El XX del ID son las iniciales del nombre y el primer apellido del desarrollador que ha realizado el cambio, si ha sido, por ejemplo, Siamion Danko, deberá poner SD-01.
+
+### Pull request y revisión
+Lo siguiente será realizar la pull request a develop para subir los cambios realizados. Para ello, entraremos en GitHub y solicitaremos una pull request que vaya de nuestra rama a la de develop. Llegados a este punto, moveremos la `Issue` a la columna `In Review` y avisaremos a nuestros compañeros de grupo para que revisen el código implementado.
+
+Ahora uno de los compañeros deberá asignarse como revisor de la pull request, comprobar el código y ejecutarlo en local para ver que funciona. Hecho esto, si todo está correcto, aceptará la pull request, moverá la `Issue` a la columna `Done` y la cerrará.
+
+### Integración en master
+El último paso, será implementar el cambio en la rama máster, para ello se realizará una reunión con todos los miembros del grupo y se realizará una pull request de develop a master. Durante esta reunión, se corregirán entre todos los asistentes los diversos conflictos que puedan surgir.
+
+Una vez terminada la reunión, se dará por finalizado el proceso de implementación del cambio.
 
 ## Conclusiones y trabajo futuro
 
